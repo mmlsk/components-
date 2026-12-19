@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weather Kit · drop-in (no build step)</title>
+<!-- 1 file, no dependencies. Registers every <wk-*> element and exposes window.WeatherKit -->
+<script src="../dist/weather-kit.min.js"></script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--wk-bg);font-family:var(--wk-font)}</style>
+</head>
+<body>
+  <div style="display:grid;gap:18px;justify-items:center">
+    <wk-unit-toggle mode="system"></wk-unit-toggle>
+    <wk-weather-now city="Kraków" condition="snow" temp="-3" high="-1" low="-7" humidity="84" wind="18" uv="1"></wk-weather-now>
+  </div>
+</body>
+</html>

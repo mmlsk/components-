@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weather Kit · live data (Open-Meteo, no API key)</title>
+<style>
+  body{margin:0;background:var(--wk-bg);color:var(--wk-fg);font-family:var(--wk-font)}
+  main{max-width:1100px;margin:0 auto;padding:32px;display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));align-items:start}
+  .full{grid-column:1/-1}
+</style>
+</head>
+<body>
+<wk-ambient id="amb" condition="cloudy" style="min-height:100vh">
+  <main id="root">
+    <wk-location-header class="full" id="loc" city="Warszawa" region="Poland" timezone="Europe/Warsaw"></wk-location-header>
+    <wk-weather-now data-wk="now"><wk-skeleton></wk-skeleton></wk-weather-now>
+    <div style="display:grid;gap:20px"><wk-hourly-strip data-wk="hours"></wk-hourly-strip><wk-temp-curve data-wk="curve"></wk-temp-curve></div>
+    <wk-daily-forecast data-wk="days"></wk-daily-forecast>
+    <wk-wind-compass data-wk="wind"></wk-wind-compass>
+    <wk-uv-meter data-wk="uv"></wk-uv-meter>
+    <wk-humidity-gauge data-wk="humidity"></wk-humidity-gauge>
+    <wk-pressure-gauge data-wk="pressure"></wk-pressure-gauge>
+    <wk-sun-arc data-wk="sun"></wk-sun-arc>
+    <wk-feels-like data-wk="feels"></wk-feels-like>
+    <wk-visibility data-wk="visibility"></wk-visibility>
+    <wk-moon-phase card></wk-moon-phase>
+  </main>
+</wk-ambient>
+<script type="module">
+  import '../src/index.js';
+  import { fetchOpenMeteo, hydrate } from '../src/adapters/open-meteo.js';
+  const wx = await fetchOpenMeteo({ latitude: 52.23, longitude: 21.01, city: 'Warszawa', timezone: 'Europe/Warsaw' });
+  hydrate(document.getElementById('root'), wx);
+  document.getElementById('amb').condition = wx.now.condition;
+</script>
+</body>
+</html>
