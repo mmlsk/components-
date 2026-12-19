@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Weather Kit — 30 halftone weather components</title>
+<meta name="claude:search" content="An interactive gallery of 30 weather UI components drawn in animated halftone dots: a current-weather card, forecast strips, charts, gauges such as a wind compass and UV meter, and health widgets for heat, air quality and pollen. Switch the weather condition, °C/°F or metric/imperial units and light or dark theme to see every component update. Resembles a component library showcase or a weather app UI kit.">
 <script type="module" src="./src/index.js"></script>
 <style>
   body{margin:0;background:var(--wk-bg,#060607);color:var(--wk-fg,#f4f4f5);font-family:var(--wk-font,system-ui)}
@@ -90,9 +91,16 @@
   document.addEventListener('wk-select', (e) => { const c = e.detail.city; Object.entries({city:c.city,condition:c.condition,temp:c.temp,high:c.high,low:c.low}).forEach(([k,v])=>now.setAttribute(k,v)); amb.setAttribute('condition', c.condition); });
 
   const tb = document.getElementById('theme');
-  tb.onclick = () => { const light = document.documentElement.toggleAttribute('data-wk-theme'); if (light) document.documentElement.setAttribute('data-wk-theme','light'); tb.textContent = light ? 'Dark' : 'Light'; refreshTheme(); };
+  const root = document.documentElement;
+  const applyTheme = (light) => { if (light) root.setAttribute('data-wk-theme','light'); else root.removeAttribute('data-wk-theme'); tb.textContent = light ? 'Dark' : 'Light'; refreshTheme(); };
+  tb.onclick = () => applyTheme(!root.hasAttribute('data-wk-theme'));
+  // follow the host viewer's theme (data-theme="light|dark" on <html>)
+  const followHost = () => { const t = root.getAttribute('data-theme'); if (t) applyTheme(t === 'light'); };
+  const themeObserver = new MutationObserver(followHost);
+  themeObserver.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  followHost();
   const q = new URLSearchParams(location.search);
-  if (q.get('theme') === 'light') tb.click();
+  if (q.get('theme') === 'light') applyTheme(true);
   if (q.get('units')) setUnits(q.get('units'));
 </script>
 </body>
