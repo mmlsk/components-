@@ -1,0 +1,25 @@
+{
+  "name": "weather-kit",
+  "version": "1.0.0",
+  "description": "30 framework-agnostic, dependency-free weather Web Components with animated 3D halftone glyphs.",
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./core": "./src/core.js",
+    "./halftone": "./src/halftone.js",
+    "./adapters/open-meteo": "./src/adapters/open-meteo.js",
+    "./dist/weather-kit.min.js": "./dist/weather-kit.min.js"
+  },
+  "files": ["src", "dist", "types"],
+  "types": "./types/weather-kit.d.ts",
+  "sideEffects": ["./src/index.js", "./src/components/*.js", "./dist/*.js"],
+  "scripts": {
+    "build": "esbuild src/index.js --bundle --minify --format=esm --outfile=dist/weather-kit.esm.min.js && esbuild src/index.js --bundle --minify --format=iife --global-name=WeatherKit --outfile=dist/weather-kit.min.js",
+    "dev": "python3 -m http.server 8765"
+  },
+  "devDependencies": { "esbuild": "^0.24.0" },
+  "keywords": ["weather", "web-components", "custom-elements", "halftone", "ui", "widget"],
+  "license": "MIT"
+}

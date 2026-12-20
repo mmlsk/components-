@@ -1,0 +1,6 @@
+---
+// src/components/Weather.astro — Astro renders the tags; the script upgrades them in the browser.
+const { city = 'Lisbon', condition = 'partly-cloudy', temp = 24, high = 27, low = 16 } = Astro.props;
+---
+<wk-weather-now city={city} condition={condition} temp={temp} high={high} low={low} humidity="62" wind="12" uv="6"></wk-weather-now>
+<script>import 'weather-kit';</script>
